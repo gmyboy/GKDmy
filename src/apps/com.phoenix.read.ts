@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '功能类-自动[上滑]继续看短剧',
-      desc: '①读秒结束后[上滑]',
+      desc: '读秒结束或横屏直播卡片出现上滑提示后[上滑]',
       fastQuery: true,
       activityIds: [
         'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity', //A
@@ -158,6 +158,36 @@ export default defineGkdApp({
             'https://i.gkd.li/i/33599318',
             'https://i.gkd.li/i/33596860',
           ],
+        },
+        {
+          key: 5,
+          name: '⑤横屏直播卡片提示后[上滑]',
+          activityIds:
+            'com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity',
+          matchRoot: true,
+          forcedTime: 2147483647, // 提示出现时可能没有无障碍事件
+          actionCd: 4000,
+          actionDelay: 1000,
+          versionCode: { minimum: 74532 },
+          swipeArg: {
+            start: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.7',
+            },
+            end: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.3',
+            },
+            duration: 200,
+          },
+          excludeMatches: [
+            '[text*="后可继续上滑观看" || text*="秒后可继续上滑"][visibleToUser=true]',
+            '([text="选集"][visibleToUser=true]) || ([text*="剧备字"][height>0])',
+          ],
+          // “上滑继续看短剧”未暴露为文本。提示框紧邻直播播放器所在的浮层，
+          // 宽高比约为 4.48，唯一子节点是上滑箭头。
+          matches:
+            '@ViewGroup[childCount=1][id=null][text=null][desc=null][visibleToUser=true][height>0][width.times(10)>height.times(44) && width.times(10)<height.times(46)][getChild(0).name="android.widget.ImageView" && getChild(0).visibleToUser=true] - ViewGroup[visibleToUser=true] >n [vid="ttlive_player_render_view"][visibleToUser=true]',
         },
       ],
     },
